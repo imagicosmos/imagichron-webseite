@@ -22,13 +22,20 @@ Design „E“ (Mischung aus „Nachtlicht“ und „Zeitstrahl“), hell vorein
 | `schriften/` | Josefin Sans für den Logo-Schriftzug (SIL Open Font License, Lizenztext liegt bei) – aus `marke/schrift/` im Dach-Ordner `imagicosmos` |
 | `CNAME` | eigene Adresse `imagichron.de` für GitHub Pages |
 | `_config.yml` | GitHub Pages (Jekyll) kopiert die Dateien unverändert, lässt aber `README.md` und `werkzeuge/` weg (interne Dateien nicht veröffentlichen) |
+| `bausteine/` | Kopien aus dem Repo `imagicosmos/bausteine`, nicht von Hand ändern (prüfen: `node bausteine/pruefen.js`): `zauberstab.js` (Logo-Animation), `zaehler.js` (Besucherzählung). Neu einbauen: `node ../bausteine/werkzeuge/einbauen.js <baustein> bausteine` |
 | `modus.js` | setzt Hell/Dunkel vor dem Zeichnen (eigene Datei, weil die Seiten per Content-Security-Policy nur Skripte aus eigenen Dateien erlauben) |
 | `bilder/teilen.jpg` | Vorschaubild beim Teilen des Links (WhatsApp, Facebook; 1200 × 630) |
 | `werkzeuge/commit_pruefung.py`, `.githooks/` | Prüfung vor jedem Commit (Kopie aus Imagichron, gleich halten) |
 
 **Menü auf allen Seiten gleich:** Kommt ein neuer Abschnitt oder Menüpunkt dazu, das Hauptmenü in `index.html`, `impressum.html`, `datenschutz.html` und `404.html` anpassen (Unterseiten verlinken mit `index.html#…`, die 404-Seite mit `/index.html#…`).
 
-Grundsätze: einfaches HTML/CSS/JavaScript, **nichts von fremden Servern** (keine Google-Schriften, keine Statistik, keine Cookies).
+Grundsätze: einfaches HTML/CSS/JavaScript, **nichts von fremden Servern** (keine Google-Schriften, keine Cookies). Einzige Ausnahme: die Besucherzählung mit GoatCounter (siehe unten)..
+
+## Besucherzählung (GoatCounter)
+
+Seit Auftrag #73 (30.11.2026) zählt der Baustein `zaehler` jeden Seitenaufruf und jeden Klick auf „Für Windows herunterladen“ (Ereignis `imagichron-app`; `app.js` setzt es erst, wenn `download.json` den Knopf freischaltet). Ohne Cookies, Übersicht unter https://imagichron.goatcounter.com (Konto `imagicosmos`). Jede Seite hat dafür `<script src="bausteine/zaehler.js" data-code="imagichron" defer>` und in der Content-Security-Policy `connect-src 'self' https://imagichron.goatcounter.com`; **neue Seiten brauchen beides.** Beschreibung: `../bausteine/zaehler/LIESMICH.md`.
+
+**Mario selbst nicht mitzählen:** einmal je Browser und Gerät `https://imagichron.de/#zaehler-aus` aufrufen (unten erscheint eine kurze Meldung), `#zaehler-an` schaltet wieder ein. Auf `localhost`, bei lokal geöffneten Dateien und bei „Do Not Track“ wird nie gezählt.
 
 ## Beispielbilder
 
