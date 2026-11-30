@@ -94,6 +94,7 @@
         if (!d || typeof d.link !== "string" || !/^https:\/\//.test(d.link)) return;
         dlKnopf.href = d.link;
         dlKnopf.removeAttribute("aria-disabled");
+        dlKnopf.setAttribute("data-zaehler", "imagichron-app");   // zählt den Download (Baustein zaehler), erst wenn es ihn gibt
         setzen("dl-knopf-text", "Für Windows herunterladen");
         setzen("dl-stand", "Version " + d.version);
         setzen("dl-text", "Die aktuelle Version von Imagichron für Windows.");

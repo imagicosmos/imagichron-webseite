@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://imagichron.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>Datenschutz · Imagichron</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
@@ -34,7 +34,7 @@
   <div class="leuchten" aria-hidden="true"></div>
   <article class="breite"><div class="rechtstext">
 <h1>Datenschutz</h1>
-<p>Kurz gesagt: Diese Seite setzt <strong>keine Cookies</strong>, nutzt <strong>keine Statistik- oder Werbedienste</strong> und lädt <strong>keine Inhalte von fremden Servern</strong> (auch keine Schriften). Es gibt kein Kontaktformular, das Daten an einen Server schickt, und kein Benutzerkonto.</p>
+<p>Kurz gesagt: Diese Seite setzt <strong>keine Cookies</strong>, nutzt <strong>keine Werbedienste</strong> und lädt <strong>keine Inhalte von fremden Servern</strong> (auch keine Schriften). Gezählt wird nur, wie oft die Seiten aufgerufen werden und wie oft das Programm heruntergeladen wird, mit GoatCounter und ohne Cookies (siehe unten). Es gibt kein Kontaktformular, das Daten an einen Server schickt, und kein Benutzerkonto.</p>
 
 <p>Diese Erklärung gilt für den Besuch dieser Webseite. Was das <strong>Programm</strong> Imagichron mit Daten macht, steht im <a href="datenschutz-programm.html">Datenschutzhinweis zum Programm</a>.</p>
 
@@ -49,6 +49,10 @@ E-Mail: <a href="mailto:kontakt@imagichron.de">kontakt@imagichron.de</a>
 <h2>Bereitstellung der Seite (Hosting)</h2>
 <p>Diese Seite wird über <strong>GitHub Pages</strong> ausgeliefert. Anbieter ist die GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten, insbesondere deine <strong>IP-Adresse</strong>, Datum und Uhrzeit, die aufgerufene Seite und Angaben zu Browser und Betriebssystem. Das ist nötig, um die Seite auszuliefern und sie gegen Angriffe zu schützen.</p>
 <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und funktionierenden Webseite). Dabei können Daten in die USA übermittelt werden. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert; dafür besteht ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Mehr dazu in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+
+<h2>Besucherzählung mit GoatCounter</h2>
+<p>Um zu sehen, wie oft unsere Seiten aufgerufen und Imagichron heruntergeladen wird, nutzen wir <strong>GoatCounter</strong> (goatcounter.com), betrieben von Martin Tournoij, Irland; die Daten liegen auf Servern in Finnland und Deutschland. Bei jedem Seitenaufruf und beim Klick auf „Für Windows herunterladen“ sendet dein Browser an GoatCounter: die aufgerufene Seite, die Seite, von der du kommst (nur wenn sie zu einer anderen Webseite gehört, ohne Suchbegriffe), und die Größe deines Bildschirms. Aus der Anfrage ermittelt GoatCounter außerdem Browser, Betriebssystem und das ungefähre Land. Deine IP-Adresse und die vollständige Browserkennung werden nicht gespeichert (nur bis zu 8 Stunden im Arbeitsspeicher gehalten, um wiederholte Aufrufe zu erkennen). Es werden keine Cookies gesetzt, und die Angaben werden nicht mit anderen Daten zusammengeführt oder einzelnen Personen zugeordnet. Wir sehen nur Summen.</p>
+<p>Wenn dein Browser „Do Not Track“ oder „Global Privacy Control“ sendet, wird nicht gezählt. Rechtsgrundlage ist unser berechtigtes Interesse an einer einfachen Reichweitenmessung (Art. 6 Abs. 1 lit. f DSGVO). Mehr dazu in der <a href="https://www.goatcounter.com/help/privacy" rel="noopener">Datenschutzerklärung von GoatCounter</a>.</p>
 
 <h2>Download</h2>
 <p>Die Installationsdatei liegt ebenfalls bei GitHub. Wenn du sie herunterlädst, verarbeitet GitHub dieselben technischen Daten wie oben beschrieben.</p>
@@ -84,5 +88,6 @@ E-Mail: <a href="mailto:kontakt@imagichron.de">kontakt@imagichron.de</a>
 </footer>
 <script src="app.js"></script>
 <script src="bausteine/zauberstab.js" data-stern="#f59e0b" data-band="#fbbf24" defer></script>
+<script src="bausteine/zaehler.js" data-code="imagichron" defer></script>
 </body>
 </html>
