@@ -206,7 +206,8 @@ main > *{ position:relative; z-index:1; }
 /* ---------- 11) Fuß ---------- */
 .fuss{ border-top:1px solid var(--linie); padding:40px 0 60px; font-size:.92rem; color:var(--leise); position:relative; z-index:1; }
 .fuss .breite{ display:flex; flex-wrap:wrap; gap:16px 28px; align-items:center; }
-.fuss nav{ display:flex; gap:20px; margin-left:auto; }
+.fuss nav{ display:flex; flex-wrap:wrap; gap:8px 20px; margin-left:auto; }
+.fuss .familie{ flex-basis:100%; font-size:.88rem; }
 
 /* ---------- 12) Rechtliche Seiten (Impressum, Datenschutz) ---------- */
 .rechtstext{ max-width:760px; padding:70px 0 90px; }
