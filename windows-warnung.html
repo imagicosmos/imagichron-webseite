@@ -35,7 +35,8 @@
   <div class="leuchten" aria-hidden="true"></div>
   <article class="breite"><div class="rechtstext">
 <h1>Windows warnt beim Installieren?</h1>
-<p>Beim ersten Start des Setups zeigt Windows manchmal eine blaue Warnung. Das liegt nicht an einem Fehler im Programm: Imagichron ist neu, und das Setup ist (noch) nicht mit einem kostenpflichtigen Zertifikat <strong>signiert</strong>. Windows kennt es deshalb noch nicht und fragt sicherheitshalber nach.</p>
+<p><strong>Am einfachsten:</strong> Lade Imagichron im <a href="https://apps.microsoft.com/detail/9N6HMM59C54Z?hl=de-DE" rel="noopener" data-zaehler="imagichron-app">Microsoft Store</a>. Diese Fassung ist von Microsoft geprüft und signiert, dabei kommt die Warnung nicht. Deine Zeitreisen bleiben erhalten.</p>
+<p>Die Anleitung hier brauchst du nur, wenn du eine <strong>Setup-Datei</strong> (<strong>Imagichron-Setup</strong>) von uns bekommen hast. Sie ist nicht mit einem kostenpflichtigen Zertifikat signiert. Windows kennt sie deshalb nicht und fragt beim Start sicherheitshalber nach.</p>
 
 <h2>So startest du die Installation trotzdem</h2>
 <div class="warnung-bild" aria-hidden="true">
@@ -52,10 +53,10 @@
 <p>Warnt schon der <strong>Browser</strong> beim Herunterladen (z. B. Edge: „wird nicht häufig heruntergeladen“), klicke auf die drei Punkte neben der Datei → <strong>„Beibehalten“</strong>.</p>
 
 <h2>Geht gar nicht? Intelligente App-Steuerung</h2>
-<p>Ist auf deinem PC die <strong>„Intelligente App-Steuerung“</strong> eingeschaltet (Windows 11, Windows-Sicherheit → App- und Browsersteuerung), blockiert Windows unsignierte Programme ganz, ohne „Trotzdem ausführen“. Bitte schalte sie dafür <strong>nicht</strong> aus. Eine signierte Fassung über den <strong>Microsoft Store</strong> ist in Vorbereitung; bis dahin schreib uns gern an <a href="mailto:kontakt@imagichron.de">kontakt@imagichron.de</a>.</p>
+<p>Ist auf deinem PC die <strong>„Intelligente App-Steuerung“</strong> eingeschaltet (Windows 11, Windows-Sicherheit → App- und Browsersteuerung), blockiert Windows unsignierte Programme ganz, ohne „Trotzdem ausführen“. Bitte schalte sie dafür <strong>nicht</strong> aus. Nimm stattdessen die Fassung aus dem <strong>Microsoft Store</strong>, sie läuft auch mit eingeschalteter App-Steuerung.</p>
 
 <h2>Ist die Datei echt?</h2>
-<p>Lade Imagichron nur von <strong>imagichron.de</strong> herunter. Wer ganz sicher gehen will, vergleicht die <strong>Prüfsumme</strong>: Sie steht im <a href="index.html#download">Download-Bereich</a>. In der PowerShell (Startmenü → „PowerShell“) zeigt dieser Befehl die Prüfsumme der heruntergeladenen Datei:</p>
+<p>Nimm eine Setup-Datei nur direkt von uns an. Wer ganz sicher gehen will, fragt unter <a href="mailto:kontakt@imagichron.de">kontakt@imagichron.de</a> nach der <strong>Prüfsumme</strong> und vergleicht sie. In der PowerShell (Startmenü → „PowerShell“) zeigt dieser Befehl die Prüfsumme der Datei im Ordner „Downloads“:</p>
 <pre class="befehl">Get-FileHash "$env:USERPROFILE\Downloads\Imagichron-Setup-*.exe"</pre>
 <p>Stimmen beide Zeichenfolgen überein, ist die Datei unverändert.</p>
   </div></article>
