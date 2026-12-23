@@ -81,28 +81,4 @@
     document.getElementById("lupe-zu").addEventListener("click", function () { lupe.close(); });
     lupe.addEventListener("click", function (e) { if (e.target === lupe) lupe.close(); });
   }
-
-  // ---------- Download ----------
-  // Liegt neben der Seite eine download.json, wird der Knopf freigeschaltet (siehe README.md).
-  // Fehlt sie oder ist die Seite lokal geöffnet, bleibt „Demnächst“ stehen.
-  var dlKnopf = document.getElementById("dl-knopf");
-  function setzen(id, text) { var el = document.getElementById(id); if (el && text) el.textContent = text; }
-  if (dlKnopf && location.protocol !== "file:" && window.fetch) {
-    fetch("download.json", { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (!d || typeof d.link !== "string" || !/^https:\/\//.test(d.link)) return;
-        dlKnopf.href = d.link;
-        dlKnopf.removeAttribute("aria-disabled");
-        dlKnopf.setAttribute("data-zaehler", "imagichron-app");   // zählt den Download (Baustein zaehler), erst wenn es ihn gibt
-        setzen("dl-knopf-text", "Für Windows herunterladen");
-        setzen("dl-stand", "Version " + d.version);
-        setzen("dl-text", "Die aktuelle Version von Imagichron für Windows.");
-        setzen("dl-version", d.version);
-        setzen("dl-datum", d.datum);
-        setzen("dl-groesse", d.groesse);
-        setzen("dl-pruefsumme", d.sha256);
-      })
-      .catch(function () {});
-  }
 })();

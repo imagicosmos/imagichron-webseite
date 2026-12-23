@@ -12,11 +12,11 @@ Design „E“ (Mischung aus „Nachtlicht“ und „Zeitstrahl“), hell vorein
 | `impressum.html`, `datenschutz.html` | Pflichtangaben. **Platzhalter in eckigen Klammern** müssen vor dem Veröffentlichen ersetzt sein. |
 | `nutzungsbedingungen.html`, `datenschutz-programm.html` | **Erzeugt**, nicht hier ändern: Quelle in `imagichron/docs/NUTZUNGSBEDINGUNGEN-ENTWURF.md` und `DATENSCHUTZ-PROGRAMM-ENTWURF.md`, neu erzeugen mit `uv run python werkzeuge/rechtstexte.py --webseite ../imagichron-webseite` (im Imagichron-Ordner). Kopf und Fuß kommen aus `datenschutz.html`: nach Menüänderungen dort neu erzeugen. |
 | `404.html` | Seite für falsche Adressen |
-| `windows-warnung.html` | Anleitung, falls Windows (SmartScreen) beim Setup warnt; von der Download-Karte verlinkt. |
+| `windows-warnung.html` | Anleitung, falls Windows (SmartScreen) bei einer einzeln weitergegebenen Setup-Datei warnt. Seit Karte #204 nicht mehr von der Download-Karte verlinkt (der Store signiert), bleibt aber, weil die Hilfe im Programm darauf verweist. |
 | `beta.html`, `fragebogen.js` | Beta-Test: Anleitung und Fragebogen. Der Fragebogen öffnet das E-Mail-Programm mit den Antworten an kontakt@imagichron.de (kein fremder Dienst, die Seite sendet nichts). **Absichtlich nicht im Menü und mit `noindex`**, solange die Beta geschlossen ist: der Link geht mit der Einladung raus. Für eine offene Beta: Menüpunkt auf allen Seiten ergänzen, `noindex` entfernen und in `sitemap.xml` eintragen. |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | Für Suchmaschinen und KI-Suchen. Alle Crawler erlaubt, auch KI-Training (entschieden 11.11.2026). `sitemap.xml` enthält nur Seiten ohne `noindex`; bei Änderungen `lastmod` anpassen. `llms.txt` beschreibt Imagichron in einfachen Worten, bei neuen Funktionen oder Preisen mitpflegen. Strukturierte Daten (JSON-LD: Programm und Fragen) stehen im `<head>` von `index.html`; die Fragen dort müssen zu den sichtbaren „Fragen“ passen. |
 | `style.css` | gesamtes Aussehen; Farben für hell und dunkel stehen oben als Variablen |
-| `app.js` | Hell/Dunkel, Laufband, Einblenden, Bilder vergrößern, Download-Knopf |
+| `app.js` | Hell/Dunkel, Laufband, Einblenden, Bilder vergrößern |
 | `bilder/` | Favicon (`favicon.svg`, auch das Logo oben links) und `apple-touch-icon.png` – beide aus `marke/` im Dach-Ordner `imagicosmos` (erzeugt mit `werkzeuge/icons_bauen.py` in Imagichron), dort ändern und hierher kopieren; Bildschirmfotos (WebP): `trailer`, `jahresseite`, `handy`, `studio`, `quiz` |
 | `werkzeuge/commons_suche.py`, `werkzeuge/aufnahmen.ps1` | freie Fotos suchen und Bildschirmfotos aufnehmen (siehe unten) |
 | `schriften/` | Josefin Sans für den Logo-Schriftzug (SIL Open Font License, Lizenztext liegt bei) – aus `marke/schrift/` im Dach-Ordner `imagicosmos` |
@@ -33,7 +33,7 @@ Grundsätze: einfaches HTML/CSS/JavaScript, **nichts von fremden Servern** (kein
 
 ## Besucherzählung (GoatCounter)
 
-Seit Auftrag #73 (30.11.2026) zählt der Baustein `zaehler` jeden Seitenaufruf und jeden Klick auf „Für Windows herunterladen“ (Ereignis `imagichron-app`; `app.js` setzt es erst, wenn `download.json` den Knopf freischaltet). Ohne Cookies, Übersicht unter https://imagichron.goatcounter.com (Konto `imagicosmos`). Jede Seite hat dafür `<script src="bausteine/zaehler.js" data-code="imagichron" defer>` und in der Content-Security-Policy `connect-src 'self' https://imagichron.goatcounter.com`; **neue Seiten brauchen beides.** Beschreibung: `../bausteine/zaehler/LIESMICH.md`.
+Seit Auftrag #73 (30.11.2026) zählt der Baustein `zaehler` jeden Seitenaufruf und jeden Klick auf „Im Microsoft Store laden“ (Ereignis `imagichron-app`). Ohne Cookies, Übersicht unter https://imagichron.goatcounter.com (Konto `imagicosmos`). Jede Seite hat dafür `<script src="bausteine/zaehler.js" data-code="imagichron" defer>` und in der Content-Security-Policy `connect-src 'self' https://imagichron.goatcounter.com`; **neue Seiten brauchen beides.** Beschreibung: `../bausteine/zaehler/LIESMICH.md`.
 
 **Mario selbst nicht mitzählen:** einmal je Browser und Gerät `https://imagichron.de/#zaehler-aus` aufrufen (unten erscheint eine kurze Meldung), `#zaehler-an` schaltet wieder ein. Auf `localhost`, bei lokal geöffneten Dateien und bei „Do Not Track“ wird nie gezählt.
 
@@ -58,27 +58,11 @@ So entstehen die Bilder neu:
 
 ## Ansehen auf dem eigenen Rechner
 
-`index.html` doppelt anklicken. Der Download-Knopf zeigt dort immer „Demnächst“, weil der Browser bei lokal geöffneten Dateien keine `download.json` liest.
+`index.html` doppelt anklicken.
 
-## Download freischalten (wenn es eine Installationsdatei gibt)
+## Download (Microsoft Store)
 
-1. In diesem Repo auf GitHub ein **Release** anlegen (z. B. `v1.0.0`) und die Installationsdatei anhängen.
-2. Prüfsumme berechnen (PowerShell): `Get-FileHash .\Imagichron-Setup-1.0.0.exe -Algorithm SHA256`
-3. Neben `index.html` eine Datei `download.json` anlegen:
-
-```json
-{
-  "version": "1.0.0",
-  "datum": "1. März 2027",
-  "groesse": "85 MB",
-  "link": "https://github.com/imagicosmos/imagichron-webseite/releases/download/v1.0.0/Imagichron-Setup-1.0.0.exe",
-  "sha256": "…"
-}
-```
-
-4. Committen und hochladen. Nach etwa einer Minute zeigt die Seite den Knopf „Für Windows herunterladen“ mit Version und Prüfsumme. Für jede neue Version nur Release und `download.json` erneuern.
-
-Die Installationsdatei muss **signiert** sein, sonst warnt oder blockiert Windows (siehe `docs/WEBSEITE.md`).
+Seit Karte #204 (23.12.2026) führt der Knopf in der Download-Karte zu Imagichron im Microsoft Store: https://apps.microsoft.com/detail/9N6HMM59C54Z. Eine Versionsnummer steht absichtlich nicht auf der Seite, dann muss bei einer neuen Store-Fassung nichts geändert werden. Die frühere Freischaltung über `download.json` und GitHub-Releases gibt es nicht mehr.
 
 ## Veröffentlichen mit GitHub Pages und imagichron.de
 
